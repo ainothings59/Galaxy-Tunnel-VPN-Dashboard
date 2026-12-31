@@ -1,12 +1,14 @@
-import { Download, ShieldCheck, FileCheck2, CheckCircle2, Smartphone, KeyRound, Share2, ExternalLink, Sparkles, Zap, QrCode, Globe, Filter, Cpu, Terminal } from 'lucide-react';
+import { Download, ShieldCheck, FileCheck2, CheckCircle2, Smartphone, KeyRound, Share2, ExternalLink, Sparkles, Zap, QrCode, Globe, Filter, Cpu, Palette, Send } from 'lucide-react';
 import React, { useState } from 'react';
 import { useAppContext } from '../contexts/AppContext';
 import { i18n } from '../i18n';
 
 const GALAXY_DIRECT_APK_URL =
-  'https://www.mediafire.com/file/um1kjyec4k6ige9/Galaxy_Tunnel_V1.1.0.apk/file?dkey=cl7oe083dch&r=1667';
+  'https://www.mediafire.com/file/191l3tfpztfy9m3/GalaxyTunnel_LAST_BETA.apk/file?dkey=35g8w289q7i&r=568';
 const GALAXY_MIRROR_URL =
-  'https://www.mediafire.com/file/um1kjyec4k6ige9/Galaxy_Tunnel_V1.1.0.apk/file';
+  'https://www.mediafire.com/file/191l3tfpztfy9m3/GalaxyTunnel_LAST_BETA.apk/file';
+const GALAXY_TELEGRAM_URL =
+  'https://t.me/galaxy_tunnel_mm/77?single';
 
 export function Apps() {
   const { language, showToast } = useAppContext();
@@ -105,7 +107,7 @@ export function Apps() {
                       Galaxy Tunnel
                     </h2>
                     <span className="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-[11px] font-bold">
-                      v1.1.0
+                      LAST BETA
                     </span>
                   </div>
                   <div className="inline-flex items-center gap-1 mt-1 text-[10px] font-black uppercase tracking-widest text-sky-600 dark:text-cyan-400">
@@ -131,7 +133,7 @@ export function Apps() {
               {t.officialAppDesc}
             </p>
 
-            {/* v1.1.0 Feature Highlights */}
+            {/* Last Beta Feature Highlights */}
             <div className="mb-4">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-cyan-400 mb-2.5">
                 {t.officialFeaturesTitle}
@@ -189,7 +191,7 @@ export function Apps() {
 
                 <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/70 dark:border-white/10">
                   <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <Terminal className="w-4 h-4" />
+                    <Palette className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-stone-800 dark:text-stone-100 leading-snug">{t.officialFeat6Title}</div>
@@ -251,7 +253,7 @@ export function Apps() {
               </span>
             </div>
 
-            {/* Primary APK Download Button */}
+            {/* Primary APK Download Button (MediaFire Direct Copy Link) */}
             <a
               href={GALAXY_DIRECT_APK_URL}
               target="_blank"
@@ -262,16 +264,25 @@ export function Apps() {
               <span>{t.officialDownloadBtn}</span>
             </a>
 
-            {/* Mirror Page Fallback Link */}
-            <div className="mt-3 text-center">
+            {/* Mirror Page & Telegram Download Buttons */}
+            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
                 href={GALAXY_MIRROR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-sky-600 dark:text-stone-400 dark:hover:text-cyan-400 transition-colors"
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 dark:text-stone-200 bg-stone-100 hover:bg-stone-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-stone-200 dark:border-white/10 transition-colors"
               >
-                <ExternalLink className="w-3 h-3" />
+                <ExternalLink className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                 <span>{t.mirrorPageLabel}</span>
+              </a>
+              <a
+                href={GALAXY_TELEGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 hover:bg-sky-100 dark:bg-sky-500/10 dark:hover:bg-sky-500/20 border border-sky-200 dark:border-sky-500/30 transition-colors"
+              >
+                <Send className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.telegramDownloadBtn}</span>
               </a>
             </div>
           </div>
